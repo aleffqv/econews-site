@@ -40,7 +40,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'publicacoes',
+    'tailwind',
+    'theme',
 ]
+
+TAILWIND_APP_NAME = "theme"
+
 
 JAZZMIN_SETTINGS = {
     "site_title": "Econews Admin",
