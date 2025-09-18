@@ -1,0 +1,54 @@
+{% extends 'publicacoes/base.html' %}
+
+{% block content %}
+
+ <div class="py-1 border-bottom">
+    <h1 class="mb-4">{{ titulo }}</h1>
+    {% if descricao %}
+      <h4 class="mb-4">{{ descricao }}</h4>
+    {% endif %}
+ </div>
+  
+    {# 1 Agrupa por ano-mês (chave estável) #}
+    {% regroup publicacoes by data_postagem|date:"Y-m" as grupos %}
+
+    {# 2 Para cada grupo, mostra um cabeçalho "Mês Por Extenso Ano" #}
+    {% for grupo in grupos %}
+        <h3 class="mt-4">
+          {# usa a primeira publicação do grupo pra imprimir "Agosto 2025" etc. #}
+          {{ grupo.list.0.data_postagem|date:"F Y"|capfirst }}
+        </h3>
+
+        <div class="row">
+          {% for pub in grupo.list %}
+            <div class="col-md-6 mb-4">
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">{{ pub.titulo }}</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">
+                    {{ pub.data_postagem|date:"d/m/Y H:i" }}
+                  </h6>
+                    {% if pub.organizador %}
+                  <p class="mb-1 text-muted">{{ pub.organizador }}</p>
+                    {% endif %}
+                    {% if pub.local %}
+                  <p><strong>Local:</strong> {{ pub.local }}</p>
+                    {% endif %}
+                  {% if pub.data_evento %}
+                    <p><strong>Data:</strong> {{ pub.data_evento }}</p>
+                  {% endif %}
+
+
+                  <p class="card-text">{{ pub.resumo }}</p>
+                  <a href="{{ pub.link_externo }}" target="_blank" class="btn btn-primary">
+                    Saiba Mais
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+    {% empty %}
+        <p>Nenhuma publicação disponível</p>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'publicacoes/base.html' %}
+
+{% block content %}
+
+    <div class="py-1 border-bottom">
+        <h1 class="mb-4">{{ titulo }}</h1>
+        {% if descricao %}
+            <h4 class="mb-4"> {{descricao}} </h4>
+        {% endif %}
+    </div>
+    {% for pub in publicacoes %}
+        <div class="py-3 border-bottom">
+            <h4 class="mb-1"> {{ pub.titulo }}</h4>
+            <p class="mb-1 text-muted">{{ pub.organizador }}</p>
+            <p class="mb-0">{{ pub.resumo }}</p>
+            <p></p>
+            {% if pub.link_externo %}
+                <a href="{{ pub.link_externo }}" target="_blank" class="btn btn-primary">Saiba Mais</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p> Nenhuma recomendação de leitura disponível no momento.</p>
+    {% endfor %}
+{% endblock %}
